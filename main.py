@@ -1,26 +1,27 @@
-"""One Word for Monday entry.
+#!/usr/bin/env python3
+"""One Word for Monday — entry 2.
 
-Writes one replacement word for Monday to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Deterministic, no network, no input files.
+Writes a single word to $MAKEFUN_OUTPUT_DIR/entry.txt: the replacement
+name for Monday. The word is "Liftoff": a brisk, name-like word that
+slides into any sentence where Monday goes ("See you on Liftoff",
+"Happy Liftoff!") and turns the first day of the working week into a
+launch instead of a grind. Easy to say, easy to remember after one
+hearing, and fresh next to the usual Monday words.
 """
 
 import os
 
-LINE = "Launchday"
+WORD = "Liftoff"
 
 
-def main() -> None:
-    # Gate: /output/entry.txt must be 1-20 UTF-8 characters, one word.
-    # Craft pick: "Launchday" reads as a name, is brisk not gloomy, and slots
-    # into Monday's sentences — ranked top by TokenRouter over Kickoff/Firstlight.
-    text = LINE.strip()
-    assert 1 <= len(text) <= 20, f"entry is {len(text)} chars, gate is 1-20"
-    assert " " not in text, "entry must be a single word"
-    assert "\n" not in text, "entry must be a single line"
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
+def main():
+    # Gate check, same rule as the bounty: one word, 1-20 characters.
+    assert " " not in WORD and 1 <= len(WORD) <= 20, WORD
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(WORD)
+    print(f"wrote {path}: {WORD!r} ({len(WORD)} characters)")
 
 
 if __name__ == "__main__":
